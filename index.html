@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>SIDAMA-IA | Maintenance intelligente des véhicules et équipements motorisés</title>
+  <meta name="description" content="SIDAMA-IA est une plateforme béninoise de maintenance intelligente utilisant l'intelligence artificielle pour améliorer le diagnostic, la maintenance préventive et la gestion des flottes.">
+  <meta name="author" content="David Matthieu HOUNDJO">
+  <meta name="keywords" content="SIDAMA-IA, maintenance automobile, diagnostic automobile, intelligence artificielle, Bénin, OBD-II, gestion de flotte, maintenance préventive, équipement motorisé">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SIDAMA-IA | Maintenance intelligente des véhicules et équipements motorisés">
+  <meta property="og:description" content="Plateforme béninoise utilisant l'intelligence artificielle pour améliorer le diagnostic, anticiper la maintenance et faciliter la gestion des flottes.">
+  <meta property="og:image" content="assets/hero-sidama.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#070d1e',
+            deepblue: '#0c162e',
+            navycard: '#101c3a',
+            primaryblue: '#2563eb',
+            electric: '#38bdf8',
+            accentcyan: '#06b6d4',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-midnight text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- TOP NOTICE BAR -->
+  <div class="bg-slate-900/90 border-b border-blue-900/40 text-xs py-2 px-4 text-center text-slate-300 flex items-center justify-center gap-2">
+    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+      🇧🇯 Bénin
+    </span>
+    <span class="font-medium text-slate-300">Innovation technologique en cours de développement • Prototype d'assistance au diagnostic</span>
+    <a href="#etat-projet" class="text-sky-400 hover:underline hidden sm:inline">En savoir plus &rarr;</a>
+  </div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-midnight/80 backdrop-blur-md border-b border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-indigo-700 p-0.5 shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5 text-sky-400"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl font-extrabold tracking-tight text-white">SIDAMA<span class="text-sky-400">-IA</span></span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-sky-400 border border-blue-500/20">PROTOTYPE</span>
+          </div>
+          <span class="text-[10px] text-slate-400 tracking-wider block font-medium uppercase">Maintenance Intelligente • Bénin</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#probleme" class="nav-link hover:text-sky-400 transition-colors">Le Problème</a>
+        <a href="#solution" class="nav-link hover:text-sky-400 transition-colors">Notre Solution</a>
+        <a href="#fonctionnement" class="nav-link hover:text-sky-400 transition-colors">Comment ça marche</a>
+        <a href="#technologie" class="nav-link hover:text-sky-400 transition-colors">Technologie</a>
+        <a href="#pour-qui" class="nav-link hover:text-sky-400 transition-colors">Pour Qui ?</a>
+        <a href="#vision" class="nav-link hover:text-sky-400 transition-colors">Vision</a>
+        <a href="#fondateur" class="nav-link hover:text-sky-400 transition-colors">Le Porteur</a>
+      </nav>
+
+      <!-- Desktop Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <button class="open-partner-modal px-4 py-2 text-xs font-semibold text-sky-300 hover:text-white bg-blue-950/60 hover:bg-blue-900/60 border border-blue-800/50 rounded-lg transition-all">
+          Devenir Partenaire
+        </button>
+        <a href="#contact" class="px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 rounded-lg shadow-md shadow-blue-500/20 transition-all flex items-center gap-1.5">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span>Nous contacter</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="lg:hidden p-2 text-slate-400 hover:text-white focus:outline-none" aria-label="Menu mobile">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-slate-950/95 border-b border-slate-800 px-4 py-6 space-y-4">
+      <a href="#probleme" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-sky-400">Le Problème</a>
+      <a href="#solution" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-sky-400">Notre Solution</a>
+      <a href="#fonctionnement" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-sky-400">Comment ça fonctionne ?</a>
+      <a href="#technologie" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-sky-400">Technologie</a>
+      <a href="#pour-qui" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-sky-400">Pour Qui ?</a>
+      <a href="#vision" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-sky-400">Vision & Roadmap</a>
+      <a href="#etat-projet" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-sky-400">État du Projet</a>
+      <a href="#fondateur" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-sky-400">Porteur du projet</a>
+      <div class="pt-4 border-t border-slate-800 flex flex-col gap-2">
+        <button class="open-partner-modal w-full py-2.5 text-center text-sm font-semibold text-sky-300 bg-blue-950/80 border border-blue-800/50 rounded-lg">
+          Devenir Partenaire
+        </button>
+        <a href="#contact" class="mobile-nav-link w-full py-2.5 text-center text-sm font-semibold text-white bg-blue-600 rounded-lg">
+          Nous contacter
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden tech-grid-bg">
+    <!-- Glow spots -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 right-10 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          
+          <!-- Badges -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-950/80 text-sky-300 border border-blue-700/40">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Innovation technologique développée au Bénin 🇧🇯
+            </span>
+            <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+              <i data-lucide="wrench" class="w-3 h-3"></i>
+              Prototype en développement
+            </span>
+          </div>
+
+          <!-- Titles -->
+          <div class="space-y-3">
+            <div class="text-sm uppercase tracking-widest text-sky-400 font-bold font-mono">
+              Système Intelligent de Diagnostic &amp; d'Assistance à la Maintenance Automobile
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              SIDAMA<span class="text-sky-400">-IA</span>
+            </h1>
+            <p class="text-2xl sm:text-3xl font-bold gradient-text">
+              Du code défaut à l'action, en français, au prix local.
+            </p>
+          </div>
+
+          <!-- Description -->
+          <p class="text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
+            Une aide à la décision automobile conçue pour le Bénin : explique les codes pannes OBD-II en français, indique la gravité, la zone sous le capot, la fourchette de coût en FCFA et comment résoudre le problème pas-à-pas.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#terminal-alpha" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 hover:from-blue-500 hover:to-sky-400 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 transition-all flex items-center justify-center gap-2 group">
+              <span>Tester le diagnostic en direct</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4 text-sky-400"></i>
+              <span>Nous contacter</span>
+            </a>
+            <button class="open-partner-modal w-full sm:w-auto px-5 py-3.5 rounded-xl font-medium text-sky-300 hover:text-white bg-blue-950/40 hover:bg-blue-900/40 border border-blue-800/40 transition-all flex items-center justify-center gap-1.5 text-sm">
+              <i data-lucide="handshake" class="w-4 h-4"></i>
+              <span>Rejoindre la validation terrain</span>
+            </button>
+          </div>
+
+          <!-- Positionnement Officiel Reminder Box -->
+          <div class="p-4 rounded-xl bg-blue-950/40 border border-blue-900/40 text-xs text-slate-400 flex items-start gap-3 text-left">
+            <i data-lucide="info" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+            <div>
+              <strong class="text-slate-200">Périmètre &amp; transparence :</strong> Outil d'aide au diagnostic destiné aux véhicules compatibles OBD-II (généralement à partir des années 2001–2004). Les recommandations guident la vérification mais restent à confirmer par un mécanicien qualifié.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual (Image 1: Véhicule connecté, Scanner OBD-II et Application Mobile Live) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-lg lg:max-w-none group">
+            
+            <!-- Glow backdrop with subtle gold and electric blue accents -->
+            <div class="absolute -inset-1.5 bg-gradient-to-r from-amber-500/30 via-sky-500/30 to-blue-600/40 rounded-3xl blur-xl opacity-60 group-hover:opacity-100 transition duration-700"></div>
+
+            <!-- Main Image Container featuring Image 1 -->
+            <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-2xl bg-slate-950">
+              <a href="assets/hero-sidama.jpg" target="_blank" title="Cliquer pour afficher l'infographie officielle en haute définition" class="block cursor-zoom-in">
+                <img src="assets/hero-sidama.jpg" alt="SIDAMA-IA - Plateforme intelligente avec scanner OBD-II, véhicule connecté et application mobile de diagnostic IA" class="w-full h-auto object-cover transform group-hover:scale-[1.02] transition duration-500">
+              </a>
+              
+              <!-- Subtle bottom overlay banner -->
+              <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 px-4 py-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="font-mono text-slate-300 text-[11px] font-semibold">Télémétrie OBD-II • Diagnostic Live</span>
+                </div>
+                <span class="text-[10px] font-mono text-amber-400 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                  DTC P0301
+                </span>
+              </div>
+            </div>
+
+            <!-- Interactive quick hint -->
+            <div class="text-center mt-2.5">
+              <span class="text-[11px] text-slate-400 inline-flex items-center gap-1.5">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-sky-400"></i>
+                <a href="assets/hero-sidama.jpg" target="_blank" class="hover:text-sky-300 underline">Agrandir le visuel officiel SIDAMA-IA</a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 5 Benefit Pillars from Image 1 & 2 -->
+      <div class="mt-14 pt-8 border-t border-slate-800/80">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+          
+          <div class="bg-slate-900/70 border border-slate-800 hover:border-amber-500/40 rounded-xl p-3.5 text-center space-y-1 transition-colors">
+            <div class="w-8 h-8 mx-auto rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center mb-1">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <strong class="text-xs text-white block">Plus de fiabilité</strong>
+            <span class="text-[11px] text-slate-400 block">pour vos véhicules</span>
+          </div>
+
+          <div class="bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 rounded-xl p-3.5 text-center space-y-1 transition-colors">
+            <div class="w-8 h-8 mx-auto rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center mb-1">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </div>
+            <strong class="text-xs text-white block">Moins d'arrêt</strong>
+            <span class="text-[11px] text-slate-400 block">pour votre activité</span>
+          </div>
+
+          <div class="bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 rounded-xl p-3.5 text-center space-y-1 transition-colors">
+            <div class="w-8 h-8 mx-auto rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-1">
+              <i data-lucide="badge-percent" class="w-4 h-4"></i>
+            </div>
+            <strong class="text-xs text-white block">Moins de coûts</strong>
+            <span class="text-[11px] text-slate-400 block">de réparation</span>
+          </div>
+
+          <div class="bg-slate-900/70 border border-slate-800 hover:border-teal-500/40 rounded-xl p-3.5 text-center space-y-1 transition-colors">
+            <div class="w-8 h-8 mx-auto rounded-lg bg-teal-500/10 text-teal-400 flex items-center justify-center mb-1">
+              <i data-lucide="leaf" class="w-4 h-4"></i>
+            </div>
+            <strong class="text-xs text-white block">Maintenance durable</strong>
+            <span class="text-[11px] text-slate-400 block">et anticipée</span>
+          </div>
+
+          <div class="col-span-2 md:col-span-1 bg-gradient-to-br from-blue-950/60 to-slate-900/80 border border-blue-700/40 rounded-xl p-3.5 text-center space-y-1">
+            <div class="w-8 h-8 mx-auto rounded-lg bg-blue-600/20 text-sky-300 flex items-center justify-center mb-1 font-bold">
+              🇧🇯
+            </div>
+            <strong class="text-xs text-white block">Innovation béninoise</strong>
+            <span class="text-[11px] text-sky-300 block font-medium">Bénin • DeepTech</span>
+          </div>
+
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LE PROBLÈME -->
+  <section id="probleme" class="py-20 lg:py-28 bg-deepblue/60 relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20 uppercase tracking-wider">
+          <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+          Constat &amp; Réalités du terrain
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Les problèmes de maintenance coûtent du temps et de l'argent.
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Dans le secteur automobile et le transport, les pannes non anticipées et les diagnostics imprécis freinent la productivité quotidienne des ateliers et des flottes.
+        </p>
+      </div>
+
+      <!-- Problem Section Content Grid (inspired by Image 2) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left: Workshop Mechanic Photo & Slogan from Image 2 -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-xl group">
+            <img src="assets/mecanicien-atelier.jpg" alt="Technicien automobile effectuant un diagnostic moteur au Bénin" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3 bg-slate-950/90 backdrop-blur-md rounded-xl p-3 border border-slate-800">
+              <span class="text-[10px] font-mono text-amber-400 uppercase font-bold block">Réalité de l'atelier</span>
+              <p class="text-xs text-slate-200 font-medium mt-0.5">Le geste technique a besoin d'une assistance analytique précise.</p>
+            </div>
+          </div>
+
+          <!-- Highlight Banner from Image 2 -->
+          <div class="bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent border border-amber-500/30 rounded-2xl p-4 text-center sm:text-left flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-xs uppercase font-mono text-amber-400 font-bold block">Objectif Terrain</span>
+              <strong class="text-sm sm:text-base text-white font-extrabold tracking-tight">
+                Moins de pannes = Plus de performance !
+              </strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 6 Challenges Cards Grid -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- Card 1 -->
+          <div class="glow-card rounded-2xl p-5 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 shrink-0">
+                <i data-lucide="search-x" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-bold text-white">Diagnostics difficiles</h3>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              La complexification des calculateurs électroniques rend l'identification des pannes intermittentes longue et ardue sans outil analytique.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glow-card rounded-2xl p-5 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
+                <i data-lucide="file-question" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-bold text-white">Mauvaise interprétation des données</h3>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Les flux de données brutes des valises OBD-II sont volumineux et souvent complexes à corréler avec les symptômes réels du moteur.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glow-card rounded-2xl p-5 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 shrink-0">
+                <i data-lucide="zap-off" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-bold text-white">Pannes imprévues</h3>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Une avarie subite en cours de trajet engendre des urgences coûteuses, des ruptures d'activité et des risques de sécurité.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="glow-card rounded-2xl p-5 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 shrink-0">
+                <i data-lucide="clock-alert" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-bold text-white">Immobilisation prolongée</h3>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Chaque jour d'immobilisation au garage par manque de diagnostic clair représente une perte financière directe pour les transporteurs.
+            </p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="glow-card rounded-2xl p-5 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-sky-400 shrink-0">
+                <i data-lucide="calendar-x" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-bold text-white">Maintenance préventive peu structurée</h3>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              L'entretien reste majoritairement réactif (réparer après casse), faute d'outils simples permettant d'anticiper les dégradations mécaniques.
+            </p>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="glow-card rounded-2xl p-5 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-bold text-white">Suivi difficile de plusieurs véhicules</h3>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Pour un gestionnaire de flotte ou un atelier multi-marques, centraliser l'historique et l'état de santé de chaque moteur est un défi.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Callout honest note -->
+      <div class="mt-10 text-center">
+        <p class="text-xs text-slate-400 max-w-2xl mx-auto italic">
+          SIDAMA-IA part de ces constats observés sur le terrain au Bénin pour bâtir une solution d'assistance pragmatique, accessible et adaptée aux réalités locales.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. NOTRE SOLUTION -->
+  <section id="solution" class="py-20 lg:py-28 bg-midnight relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-sky-400 border border-blue-500/20 uppercase tracking-wider">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Approche Technologique
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          SIDAMA-IA transforme les données en décisions utiles.
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Une chaîne intelligente qui fait le pont entre les capteurs du véhicule, l'intelligence algorithmique et l'action concrète du technicien.
+        </p>
+      </div>
+
+      <!-- Schéma visuel officiel des étapes demandées -->
+      <div class="bg-navycard/60 border border-blue-900/40 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        
+        <div class="text-xs font-mono uppercase tracking-widest text-sky-400 font-bold mb-8 text-center sm:text-left flex items-center justify-center sm:justify-start gap-2">
+          <i data-lucide="workflow" class="w-4 h-4"></i>
+          Schéma du fonctionnement fonctionnel de la solution
+        </div>
+
+        <!-- 6 Steps Visual Flow (harmonized with Image 2) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 relative">
+          
+          <!-- Step 1: Emerald/Teal -->
+          <div class="glow-card rounded-2xl p-5 text-center flex flex-col items-center justify-between relative group border-emerald-500/30">
+            <div class="w-12 h-12 rounded-xl bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mb-3 group-hover:scale-110 transition-transform">
+              <i data-lucide="car" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-mono text-emerald-400 uppercase font-semibold">Étape 01</span>
+              <h4 class="text-sm font-bold text-white">Données véhicule</h4>
+              <p class="text-xs text-slate-400 mt-1">OBD-II, régimes, pressions, températures, codes DTC</p>
+            </div>
+            <div class="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10 text-slate-600">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Step 2: Warm Orange -->
+          <div class="glow-card rounded-2xl p-5 text-center flex flex-col items-center justify-between relative group border-orange-500/30">
+            <div class="w-12 h-12 rounded-xl bg-orange-600/20 border border-orange-500/40 flex items-center justify-center text-orange-400 mb-3 group-hover:scale-110 transition-transform">
+              <i data-lucide="network" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-mono text-orange-400 uppercase font-semibold">Étape 02</span>
+              <h4 class="text-sm font-bold text-white">Analyse</h4>
+              <p class="text-xs text-slate-400 mt-1">Validation, nettoyage du signal, corrélation temporelle</p>
+            </div>
+            <div class="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10 text-slate-600">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Step 3: Deep Red / Crimson -->
+          <div class="glow-card rounded-2xl p-5 text-center flex flex-col items-center justify-between relative group border-rose-500/40 bg-rose-950/20">
+            <div class="w-12 h-12 rounded-xl bg-rose-600/20 border border-rose-500/40 flex items-center justify-center text-rose-300 mb-3 group-hover:scale-110 transition-transform">
+              <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-mono text-rose-400 uppercase font-semibold">Étape 03</span>
+              <h4 class="text-sm font-bold text-white">IA + Règles expertes</h4>
+              <p class="text-xs text-slate-400 mt-1">Modèles prédictifs &amp; connaissances mécaniques métier</p>
+            </div>
+            <div class="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10 text-slate-600">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Step 4: Forest Green -->
+          <div class="glow-card rounded-2xl p-5 text-center flex flex-col items-center justify-between relative group border-green-500/30">
+            <div class="w-12 h-12 rounded-xl bg-green-600/20 border border-green-500/40 flex items-center justify-center text-green-300 mb-3 group-hover:scale-110 transition-transform">
+              <i data-lucide="file-check-2" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-mono text-green-400 uppercase font-semibold">Étape 04</span>
+              <h4 class="text-sm font-bold text-white">Diagnostic assisté</h4>
+              <p class="text-xs text-slate-400 mt-1">Identification ciblée des défaillances probables</p>
+            </div>
+            <div class="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10 text-slate-600">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Step 5: Warm Amber -->
+          <div class="glow-card rounded-2xl p-5 text-center flex flex-col items-center justify-between relative group border-amber-500/30">
+            <div class="w-12 h-12 rounded-xl bg-amber-600/20 border border-amber-500/40 flex items-center justify-center text-amber-300 mb-3 group-hover:scale-110 transition-transform">
+              <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-mono text-amber-400 uppercase font-semibold">Étape 05</span>
+              <h4 class="text-sm font-bold text-white">Recommandations</h4>
+              <p class="text-xs text-slate-400 mt-1">Contrôles prioritaires suggérés au technicien</p>
+            </div>
+            <div class="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10 text-slate-600">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Step 6: Cyan / Electric Blue -->
+          <div class="glow-card rounded-2xl p-5 text-center flex flex-col items-center justify-between relative group border-sky-500/40 bg-sky-950/20">
+            <div class="w-12 h-12 rounded-xl bg-sky-600/20 border border-sky-500/40 flex items-center justify-center text-sky-400 mb-3 group-hover:scale-110 transition-transform">
+              <i data-lucide="wrench" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-mono text-sky-400 uppercase font-semibold">Étape 06</span>
+              <h4 class="text-sm font-bold text-white">Maintenance préventive</h4>
+              <p class="text-xs text-slate-400 mt-1">Planification proactive &amp; réduction des pannes</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TERMINAL ALPHA DE DIAGNOSTIC INTERACTIF (Code + Gravité + Zone + Coût FCFA + Résolution + Audio & WhatsApp) -->
+        <div id="terminal-alpha" class="mt-12 pt-10 border-t border-slate-800">
+          <div class="text-center max-w-3xl mx-auto space-y-2 mb-6">
+            <span class="text-xs font-mono uppercase text-amber-400 font-bold tracking-wider">Démonstrateur Interactif — Version Alpha</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+              Testez l'aide au diagnostic en direct
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Entrez un code défaut OBD-II ou choisissez un symptôme courant : SIDAMA-IA vous donne le problème en français, sa gravité, la zone sous le capot, la fourchette de coût en FCFA et <strong>les étapes pour le résoudre</strong>.
+            </p>
+          </div>
+
+          <div class="max-w-5xl mx-auto bg-slate-950 rounded-2xl border-2 border-amber-500/40 shadow-2xl overflow-hidden">
+            <!-- Terminal Header -->
+            <div class="bg-slate-900/90 px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                <span class="text-xs font-mono font-bold text-slate-300 ml-2">SIDAMA-IA // Aide au Diagnostic &amp; Prescription Locale</span>
+              </div>
+              <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/30">
+                Français • Prix FCFA • Audio &amp; WhatsApp
+              </span>
+            </div>
+
+            <!-- Input + Symptom Selector -->
+            <div class="p-5 sm:p-6 space-y-4">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+                <div class="lg:col-span-5 relative">
+                  <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 font-mono font-bold text-xs">
+                    DTC &gt;
+                  </span>
+                  <input type="text" id="dtcInput" value="P0301" placeholder="Ex: P0301, P0401, P0171..." class="w-full pl-14 pr-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono font-bold text-sm focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all uppercase">
+                </div>
+
+                <div class="lg:col-span-4">
+                  <select id="symptomSelect" class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-sky-400 transition-all">
+                    <option value="">Ou choisir un symptôme / besoin...</option>
+                    <option value="ralenti">Moteur qui tremble / broute au ralenti</option>
+                    <option value="fumee">Fumée noire / perte de puissance</option>
+                    <option value="conso">Surconsommation / trous à l'accélération</option>
+                    <option value="chauffe">Température qui monte / surchauffe</option>
+                    <option value="achat">Contrôle avant achat d'occasion</option>
+                  </select>
+                </div>
+
+                <div class="lg:col-span-3">
+                  <button id="btnDiagnose" type="button" class="w-full px-5 py-3 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 text-sm">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                    <span>Analyser</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Badges -->
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="text-slate-400 font-mono text-[11px]">Tests rapides :</span>
+                <button type="button" data-code="P0301" class="quick-dtc-btn px-2.5 py-1 rounded-lg font-mono font-semibold bg-slate-900 hover:bg-slate-800 text-amber-400 border border-slate-800 hover:border-amber-500/40 transition-colors">
+                  P0301 (Allumage)
+                </button>
+                <button type="button" data-code="P0401" class="quick-dtc-btn px-2.5 py-1 rounded-lg font-mono font-semibold bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                  P0401 (Vanne EGR)
+                </button>
+                <button type="button" data-code="ACHAT-OK" class="quick-dtc-btn px-2.5 py-1 rounded-lg font-mono font-semibold bg-slate-900 hover:bg-slate-800 text-rose-400 border border-slate-800 hover:border-rose-500/40 transition-colors">
+                  Contrôle Occasion (Avant Achat)
+                </button>
+                <button type="button" data-code="P0171" class="quick-dtc-btn px-2.5 py-1 rounded-lg font-mono font-semibold bg-slate-900 hover:bg-slate-800 text-sky-400 border border-slate-800 hover:border-sky-500/40 transition-colors">
+                  P0171 (Mélange Pauvre)
+                </button>
+                <button type="button" data-code="P0115" class="quick-dtc-btn px-2.5 py-1 rounded-lg font-mono font-semibold bg-slate-900 hover:bg-slate-800 text-purple-400 border border-slate-800 hover:border-purple-500/40 transition-colors">
+                  P0115 (Sonde Eau)
+                </button>
+              </div>
+
+              <!-- Result Area populated dynamically by script.js -->
+              <div id="terminalResult" class="pt-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMULATEUR DE CAS TERRAIN EN 6 ÉTAPES (Diagnostic -> Gravité -> Zone -> Coût FCFA -> Résolution -> WhatsApp) -->
+        <div class="mt-12 pt-10 border-t border-slate-800">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono uppercase text-amber-400 font-bold block">Scénarios Concrets au Bénin</span>
+                <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">Logique Terrain</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Du code défaut à la résolution et au rapport WhatsApp</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Comparez 4 situations courantes : diagnostic, gravité, zone sous le capot, coût en FCFA et plan de résolution.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-sim="p0301" class="sim-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-blue-600 text-white border-blue-400 shadow-md transition-all flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Cas 1 : P0301 (Allumage)
+              </button>
+              <button type="button" data-sim="p0401" class="sim-btn px-3 py-1.5 rounded-lg text-xs font-medium border bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500 transition-all flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                Cas 2 : P0401 (Vanne EGR)
+              </button>
+              <button type="button" data-sim="occasion" class="sim-btn px-3 py-1.5 rounded-lg text-xs font-medium border bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500 transition-all flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                Cas 3 : Contrôle Occasion
+              </button>
+              <button type="button" data-sim="p0171" class="sim-btn px-3 py-1.5 rounded-lg text-xs font-medium border bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500 transition-all">
+                Cas 4 : P0171 (Mélange Pauvre)
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Simulator Box -->
+          <div class="bg-slate-950/90 rounded-2xl border border-blue-900/60 p-5 sm:p-6 space-y-5 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <h4 id="simTitle" class="text-sm font-mono font-bold text-amber-300 flex items-center gap-2">
+                <i data-lucide="smartphone" class="w-4 h-4 text-sky-400"></i>
+                Cas 1 : Code P0301 — Raté d'allumage cylindre 1 (Essence)
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                Aide à la décision • FCFA
+              </span>
+            </div>
+
+            <!-- 6 Boîtes Prescriptives Ordonnées -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-mono">
+              
+              <!-- 01. Diagnostic (Code & Problème) -->
+              <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800 space-y-1.5">
+                <span class="text-sky-400 font-bold uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                  <i data-lucide="activity" class="w-3.5 h-3.5"></i> 01. Problème Détecté
+                </span>
+                <p id="simStep1" class="text-slate-200 leading-relaxed font-sans text-xs">
+                  Code P0301 actif : raté de combustion détecté sur le cylindre 1. Le moteur vibre au ralenti et manque de reprise.
+                </p>
+              </div>
+
+              <!-- 02. Niveau de Gravité -->
+              <div class="bg-slate-900/90 rounded-xl p-3.5 border border-rose-500/30 space-y-1.5 bg-gradient-to-br from-rose-950/20 to-slate-900/90">
+                <span class="text-rose-400 font-bold uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                  <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> 02. Niveau de Gravité
+                </span>
+                <p id="simStep2" class="text-slate-200 leading-relaxed font-sans text-xs">
+                  Gravité CRITIQUE : voyant clignotant. Risque d'abîmer le pot catalytique si vous continuez à rouler longtemps.
+                </p>
+              </div>
+
+              <!-- 03. Zone sous le Capot -->
+              <div class="bg-slate-900/90 rounded-xl p-3.5 border border-sky-500/30 space-y-1.5 bg-gradient-to-br from-sky-950/20 to-slate-900/90">
+                <span class="text-sky-300 font-bold uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 03. Zone Concernée
+                </span>
+                <p id="simStep3" class="text-slate-200 leading-relaxed font-sans text-xs">
+                  Zone : avant gauche du bloc moteur (cylindre 1 face à vous), sous le cache plastique, près du bouchon d'huile.
+                </p>
+              </div>
+
+              <!-- 04. Fourchette de Coût (FCFA) -->
+              <div class="bg-slate-900/90 rounded-xl p-3.5 border border-emerald-500/30 space-y-1.5 bg-gradient-to-br from-emerald-950/20 to-slate-900/90">
+                <span class="text-emerald-400 font-bold uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                  <i data-lucide="banknote" class="w-3.5 h-3.5"></i> 04. Coût Estimatif (FCFA)
+                </span>
+                <p id="simStep4" class="text-slate-200 leading-relaxed font-sans text-xs">
+                  Coût estimatif au Bénin : 8 000 à 42 000 FCFA (bougie + main-d'œuvre ~8 000–15 000 FCFA ; si bobine HS : ~25 000–42 000 FCFA).
+                </p>
+              </div>
+
+              <!-- 05. Comment Résoudre le Problème -->
+              <div class="bg-slate-900/90 rounded-xl p-3.5 border border-amber-500/40 space-y-1.5 bg-gradient-to-br from-amber-950/25 to-slate-900/90">
+                <span class="text-amber-300 font-bold uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                  <i data-lucide="wrench" class="w-3.5 h-3.5"></i> 05. Comment Résoudre
+                </span>
+                <p id="simStep5" class="text-slate-200 leading-relaxed font-sans text-xs">
+                  Comment résoudre : 1) Permuter bobine 1 et 2 pour vérifier si le code passe en P0302 avant tout achat. 2) Inspecter/changer la bougie 1 (clé 16). 3) Effacer le code et tester.
+                </p>
+              </div>
+
+              <!-- 06. Rapport WhatsApp & Prudence -->
+              <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-700 space-y-1.5">
+                <span class="text-sky-400 font-bold uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i> 06. Rapport WhatsApp
+                </span>
+                <p id="simStep6" class="text-slate-200 leading-relaxed font-sans text-xs">
+                  Rapport WhatsApp envoyé au propriétaire + alerte de prudence : « À confirmer par votre technicien avant remplacement ».
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Vision Future (Phase 3) : Maquette Vidéo AR -->
+            <div class="mt-4 pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-5 bg-slate-900/60 rounded-xl p-4 border border-slate-800">
+              <div class="space-y-1.5">
+                <span class="text-[10px] font-mono text-amber-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
+                  <i data-lucide="video" class="w-3.5 h-3.5"></i> Vision Future (Phase 3 de la feuille de route)
+                </span>
+                <h5 class="text-sm font-bold text-white">Évolution vers le repérage visuel par caméra sous le capot</h5>
+                <p class="text-xs text-slate-300 max-w-lg leading-relaxed">
+                  Après le déploiement du diagnostic OBD-II et de la base locale au Bénin, SIDAMA-IA prévoit d'intégrer la reconnaissance visuelle par caméra pour pointer directement l'organe concerné sous le capot.
+                </p>
+                <p class="text-[11px] text-slate-400 italic">
+                  * Note de transparence : la vidéo ci-contre est une maquette conceptuelle illustrant l'ergonomie cible (non encore implémentée dans la version Alpha actuelle).
+                </p>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-slate-700 shadow-xl bg-slate-950 w-36 sm:w-44 shrink-0">
+                <video controls playsinline class="w-full h-auto object-cover" poster="assets/hero-sidama.jpg">
+                  <source src="assets/demo-concept.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. COMMENT ÇA FONCTIONNE ? -->
+  <section id="fonctionnement" class="py-20 lg:py-28 bg-deepblue/40 relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/20 uppercase tracking-wider">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          Processus Méthodologique
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Comment fonctionne SIDAMA-IA ?
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Une méthodologie rigoureuse en quatre temps, alliant rigueur automobile et intelligence logicielle.
+        </p>
+      </div>
+
+      <!-- 4 ÉTAPES NUMÉROTÉES DÉTAILLÉES -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Étape 01 -->
+        <div class="glow-card rounded-2xl p-7 relative flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black font-mono text-sky-400">01</span>
+              <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-sky-400">
+                <i data-lucide="hard-drive-download" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white">Collecter</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Données OBD-II, informations du véhicule, symptômes signalés par l'utilisateur et historique technique disponibles.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+            Capteurs moteur • Bus CAN • Codes défauts
+          </div>
+        </div>
+
+        <!-- Étape 02 -->
+        <div class="glow-card rounded-2xl p-7 relative flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black font-mono text-sky-400">02</span>
+              <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-sky-400">
+                <i data-lucide="sliders" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white">Analyser</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Nettoyage, validation et analyse des données pour filtrer les anomalies passagères et isoler les signaux fiables.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+            Prétraitement data • Élimination du bruit
+          </div>
+        </div>
+
+        <!-- Étape 03 -->
+        <div class="glow-card rounded-2xl p-7 relative flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black font-mono text-sky-400">03</span>
+              <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-sky-400">
+                <i data-lucide="brain" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white">Comprendre</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Combinaison de règles expertes automobiles et de modèles d'intelligence artificielle pour identifier la racine du problème.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+            Logique experte • Arbres décisionnels
+          </div>
+        </div>
+
+        <!-- Étape 04 -->
+        <div class="glow-card rounded-2xl p-7 relative flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black font-mono text-sky-400">04</span>
+              <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-sky-400">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white">Recommander</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Causes probables, contrôles recommandés, interventions possibles et niveau de priorité pour une action ciblée.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+            Guide d'action • Priorisation claire
+          </div>
+        </div>
+
+      </div>
+
+      <!-- IMPORTANT BANNER: Outil d'assistance et non remplacement -->
+      <div class="mt-12 bg-blue-950/60 border-2 border-blue-600/30 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5 shadow-lg">
+        <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-sky-400 shrink-0">
+          <i data-lucide="shield-alert" class="w-7 h-7"></i>
+        </div>
+        <div class="space-y-1 text-center sm:text-left">
+          <h4 class="text-base font-bold text-white flex items-center justify-center sm:justify-start gap-2">
+            <span>Principe fondamental d'éthique et d'ingénierie</span>
+            <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-blue-500/20 text-sky-300">Assistance humaine</span>
+          </h4>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            <strong class="text-white">Important :</strong> SIDAMA-IA est conçu comme un <strong>outil d'assistance au diagnostic</strong> au service des techniciens, et <strong>non comme un remplacement du mécanicien</strong>. L'expertise humaine, le jugement d'atelier et le geste technique demeurent centraux et irremplaçables.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. TECHNOLOGIE -->
+  <section id="technologie" class="py-20 lg:py-28 bg-midnight relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-sky-400 border border-blue-500/20 uppercase tracking-wider">
+          <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+          Stack &amp; Ingénierie
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Une architecture conçue pour évoluer
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Présentation des technologies prévues et intégrées dans l'architecture modulaire du prototype SIDAMA-IA.
+        </p>
+      </div>
+
+      <!-- Tech Cards Grid (8 tech cards as requested) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Tech 1: OBD-II -->
+        <div class="glow-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-sky-400 font-bold font-mono">
+              OBD
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 uppercase">Hardware / IoT</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">OBD-II</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Interface standardisée pour la récupération des codes de diagnostic (DTC), des trames de freeze frame et des paramètres temps réel du calculateur de bord.
+          </p>
+        </div>
+
+        <!-- Tech 2: Python -->
+        <div class="glow-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-sky-400 font-bold font-mono">
+              Py
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 uppercase">Langage Cœur</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Python</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Socle de référence pour le traitement des données télémétriques, l'implémentation de la logique experte et l'exécution des modèles d'inférence.
+          </p>
+        </div>
+
+        <!-- Tech 3: FastAPI -->
+        <div class="glow-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-emerald-400 font-bold font-mono">
+              API
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 uppercase">Backend REST</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">FastAPI</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Framework moderne, asynchrone et ultra-rapide pour exposer les endpoints d'ingestion de données et servir les diagnostics avec une latence minimale.
+          </p>
+        </div>
+
+        <!-- Tech 4: Scikit-learn -->
+        <div class="glow-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-amber-400 font-bold font-mono">
+              SKL
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 uppercase">Machine Learning</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Scikit-learn</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Bibliothèque de référence pour la préparation des données, l'ingénierie des caractéristiques (features) et l'entraînement supervisé des modèles de classification.
+          </p>
+        </div>
+
+        <!-- Tech 5: Rôle concret de l'IA -->
+        <div class="glow-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-sky-400 font-bold font-mono">
+              IA
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 uppercase">Aide à la décision</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Classement IA des Causes</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            L'IA classe les causes les plus probables selon les symptômes et le contexte béninois, et ordonne les vérifications de la moins chère à la plus coûteuse.
+          </p>
+        </div>
+
+        <!-- Tech 6: Base locale béninoise -->
+        <div class="glow-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-purple-400 font-bold font-mono">
+              KB
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 uppercase">Terrain Bénin</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Base de Pannes Locale</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Base de connaissances enrichie avec les pannes courantes sur véhicules d'occasion importés au Bénin, fourchettes de prix en FCFA et validation par des mécaniciens.
+          </p>
+        </div>
+
+        <!-- Tech 7: Carnet numérique & WhatsApp -->
+        <div class="glow-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-cyan-400 font-bold font-mono">
+              SQL
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 uppercase">Historique &amp; WhatsApp</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Rapports &amp; Carnet</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Génération instantanée d'un rapport partageable sur WhatsApp pour le propriétaire et le garage, et historique numérique des interventions (Mobile Money à l'usage).
+          </p>
+        </div>
+
+        <!-- Tech 8: App mobile / Hors-ligne & Audio -->
+        <div class="glow-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-rose-400 font-bold font-mono">
+              UI
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 uppercase">Terrain &amp; Audio</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Mode Hors-Ligne &amp; Audio</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Conçue pour les ateliers sans connexion permanente : lecture audio des étapes de résolution en français (avec évolution prévue vers le Fon).
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Prototype clarification note -->
+      <div class="mt-8 text-center text-xs text-slate-400">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-400">
+          <i data-lucide="info" class="w-3.5 h-3.5 text-sky-400"></i>
+          Technologies prévues dans l'architecture du prototype (en cours de conception et d'intégration progressive).
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. POUR QUI ? -->
+  <section id="pour-qui" class="py-20 lg:py-28 bg-deepblue/50 relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase tracking-wider">
+          <i data-lucide="target" class="w-3.5 h-3.5"></i>
+          Marchés Cibles &amp; Bénéficiaires
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          À qui s'adresse SIDAMA-IA ?
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Une réponse pragmatique adaptée aux besoins spécifiques de chaque maillon de l'écosystème motorisé.
+        </p>
+      </div>
+
+      <!-- 4 Target Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Segment 1: Orange (Garages) -->
+        <div class="glow-card rounded-2xl p-6 space-y-4 border-orange-500/40 bg-orange-950/15">
+          <div class="w-12 h-12 rounded-xl bg-orange-600/20 border border-orange-500/40 flex items-center justify-center text-orange-400">
+            <i data-lucide="wrench" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono text-orange-400 uppercase font-semibold">Cible prioritaire</span>
+            <h3 class="text-xl font-bold text-white mt-1">Garages &amp; mécaniciens</h3>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Assistance au diagnostic et à la maintenance. Accélération de l'analyse des pannes complexes, guidage pas-à-pas et fiabilisation des interventions.
+          </p>
+          <div class="text-xs text-orange-300 font-medium flex items-center gap-1 pt-2">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> Gain de temps en atelier
+          </div>
+        </div>
+
+        <!-- Segment 2: Emerald Green (Transport) -->
+        <div class="glow-card rounded-2xl p-6 space-y-4 border-emerald-500/40 bg-emerald-950/15">
+          <div class="w-12 h-12 rounded-xl bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300">
+            <i data-lucide="truck" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono text-emerald-400 uppercase font-semibold">Transport</span>
+            <h3 class="text-xl font-bold text-white mt-1">Entreprises de transport</h3>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Suivi et maintenance des véhicules. Réduction drastique des pannes en cours de route et optimisation des calendriers d'entretien périodiques.
+          </p>
+          <div class="text-xs text-emerald-300 font-medium flex items-center gap-1 pt-2">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> Continuité de service
+          </div>
+        </div>
+
+        <!-- Segment 3: Deep Red / Crimson (Flottes) -->
+        <div class="glow-card rounded-2xl p-6 space-y-4 border-rose-500/40 bg-rose-950/15">
+          <div class="w-12 h-12 rounded-xl bg-rose-600/20 border border-rose-500/40 flex items-center justify-center text-rose-300">
+            <i data-lucide="users-round" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono text-rose-400 uppercase font-semibold">Flottes</span>
+            <h3 class="text-xl font-bold text-white mt-1">Gestionnaires de flottes</h3>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Vision centralisée et maintenance préventive. Tableau de bord unifié sur la santé globale des véhicules et anticipation des coûts d'immobilisation.
+          </p>
+          <div class="text-xs text-rose-300 font-medium flex items-center gap-1 pt-2">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> Optimisation des coûts
+          </div>
+        </div>
+
+        <!-- Segment 4: Golden Amber (Acheteurs de véhicules d'occasion) -->
+        <div class="glow-card rounded-2xl p-6 space-y-4 border-amber-500/40 bg-amber-950/15">
+          <div class="w-12 h-12 rounded-xl bg-amber-600/20 border border-amber-500/40 flex items-center justify-center text-amber-300">
+            <i data-lucide="car" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono text-amber-400 uppercase font-semibold">Contrôle Avant Achat</span>
+            <h3 class="text-xl font-bold text-white mt-1">Acheteurs d'occasion</h3>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Inspection rapide avant d'acheter un véhicule importé : détection de codes défauts cachés ou effacés récemment et rapport clair envoyé sur WhatsApp.
+          </p>
+          <div class="text-xs text-amber-300 font-medium flex items-center gap-1 pt-2">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> Paiement à l'usage (Mobile Money)
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Phrase clé requise -->
+      <div class="mt-12 bg-slate-900/90 border border-blue-900/50 rounded-2xl p-6 text-center max-w-4xl mx-auto shadow-lg">
+        <blockquote class="text-slate-200 text-sm sm:text-base font-medium italic">
+          « Notre priorité immédiate est l'automobile au Bénin : aider les garages à résoudre les pannes, rassurer les propriétaires avec des coûts en FCFA clairs, et sécuriser l'achat de véhicules d'occasion. »
+        </blockquote>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. VISION & ROADMAP -->
+  <section id="vision" class="py-20 lg:py-28 bg-midnight relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-sky-400 border border-blue-500/20 uppercase tracking-wider">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+          Perspective &amp; Horizon
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Construire une nouvelle génération de maintenance en Afrique.
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          SIDAMA-IA ambitionne de devenir une plateforme technologique africaine de référence dans la maintenance intelligente des véhicules et équipements motorisés.
+        </p>
+      </div>
+
+      <!-- Roadmap Chronologique -->
+      <div class="relative max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          
+          <!-- Step 1: Aujourd'hui -->
+          <div class="glow-card rounded-2xl p-5 text-center relative border-sky-500/60 bg-blue-950/40">
+            <div class="inline-block px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 mb-3">
+              AUJOURD'HUI
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Prototype</h4>
+            <p class="text-xs text-slate-300">
+              Développement de l'architecture logicielle, tests initiaux des algorithmes et maquettage des flux.
+            </p>
+            <div class="mt-4 text-[11px] text-emerald-400 font-semibold flex items-center justify-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Phase en cours
+            </div>
+          </div>
+
+          <!-- Step 2: Prochaine étape -->
+          <div class="glow-card rounded-2xl p-5 text-center relative">
+            <div class="inline-block px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700 mb-3">
+              PROCHAINE ÉTAPE
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Validation terrain</h4>
+            <p class="text-xs text-slate-300">
+              Expérimentations avec des ateliers et garages partenaires pilotes au Bénin pour confronter l'outil au réel.
+            </p>
+          </div>
+
+          <!-- Step 3: Ensuite -->
+          <div class="glow-card rounded-2xl p-5 text-center relative">
+            <div class="inline-block px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700 mb-3">
+              ENSUITE
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Produit pro</h4>
+            <p class="text-xs text-slate-300">
+              Consolidation d'une version opérationnelle complète pour les mécaniciens et flottes locales.
+            </p>
+          </div>
+
+          <!-- Step 4: À terme -->
+          <div class="glow-card rounded-2xl p-5 text-center relative">
+            <div class="inline-block px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700 mb-3">
+              À TERME
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Multi-entreprises</h4>
+            <p class="text-xs text-slate-300">
+              Plateforme multi-entreprises et gestion prédictive centralisée de grandes flottes motorisées.
+            </p>
+          </div>
+
+          <!-- Step 5: Vision -->
+          <div class="glow-card rounded-2xl p-5 text-center relative border-emerald-500/30">
+            <div class="inline-block px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 mb-3">
+              VISION
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Afrique de l'Ouest</h4>
+            <p class="text-xs text-slate-300">
+              Déploiement initial au Bénin puis essaimage progressif dans la sous-région ouest-africaine.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8. POURQUOI SIDAMA-IA ? -->
+  <section id="pourquoi" class="py-20 lg:py-28 bg-deepblue/60 relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase tracking-wider">
+          <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+          Piliers Fondateurs
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Pourquoi SIDAMA-IA ?
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Quatre atouts clés qui guident la conception et la proposition de valeur du projet.
+        </p>
+      </div>
+
+      <!-- 4 Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        
+        <!-- Pillar 1 -->
+        <div class="glow-card rounded-2xl p-7 flex gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-sky-400 shrink-0">
+            <i data-lucide="map-pin" class="w-7 h-7"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-white">Innovation locale</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Une solution conçue pour répondre aux réalités du contexte béninois : typologie du parc roulant, conditions de circulation réelles et disponibilité des pièces.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="glow-card rounded-2xl p-7 flex gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-sky-600/20 border border-sky-500/30 flex items-center justify-center text-sky-300 shrink-0">
+            <i data-lucide="cpu" class="w-7 h-7"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-white">Intelligence artificielle</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              L'IA est utilisée pour assister l'analyse et la prise de décision, en combinant la puissance de l'apprentissage automatique et la logique métier de la mécanique.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="glow-card rounded-2xl p-7 flex gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <i data-lucide="shield" class="w-7 h-7"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-white">Maintenance préventive</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Passer progressivement d'une maintenance uniquement réactive (subir la panne) à une maintenance davantage anticipée pour préserver la durée de vie des moteurs.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="glow-card rounded-2xl p-7 flex gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
+            <i data-lucide="copy" class="w-7 h-7"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-white">Potentiel de réplication</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Une architecture modulaire pouvant évoluer vers plusieurs catégories d'utilisateurs et d'équipements motorisés (motos, utilitaires, engins lourds, générateurs).
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. ÉTAT ACTUEL DU PROJET -->
+  <section id="etat-projet" class="py-20 lg:py-28 bg-midnight relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-4xl mx-auto bg-navycard/70 border border-blue-800/40 rounded-3xl p-8 sm:p-12 shadow-2xl space-y-8">
+        
+        <!-- Header -->
+        <div class="text-center space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20 uppercase tracking-wider">
+            <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+            Transparence &amp; Maturité
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Un projet en phase de conception et de développement
+          </h2>
+        </div>
+
+        <!-- Official statement text -->
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
+          SIDAMA-IA est actuellement en <strong>phase de développement de son prototype</strong>. Le projet entre dans une démarche de validation progressive auprès des professionnels afin d'identifier les besoins prioritaires, tester les fonctionnalités et construire une solution réellement adaptée au terrain.
+        </p>
+
+        <!-- Stepper / Barre de progression élégante -->
+        <div class="pt-4">
+          <div class="relative">
+            
+            <!-- Progression bar line -->
+            <div class="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-1 bg-slate-800 hidden md:block"></div>
+            <div class="absolute top-1/2 left-0 w-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-emerald-500 via-sky-500 to-blue-600 hidden md:block"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative z-10">
+              
+              <!-- Étape 1: Concept -->
+              <div class="flex md:flex-col items-center gap-3 text-left md:text-center">
+                <div class="w-10 h-10 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 flex items-center justify-center font-bold text-xs shrink-0">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-white uppercase tracking-wider">Concept</h4>
+                  <span class="text-[11px] text-emerald-400 font-medium">Validé</span>
+                </div>
+              </div>
+
+              <!-- Étape 2: Architecture -->
+              <div class="flex md:flex-col items-center gap-3 text-left md:text-center">
+                <div class="w-10 h-10 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 flex items-center justify-center font-bold text-xs shrink-0">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-white uppercase tracking-wider">Architecture</h4>
+                  <span class="text-[11px] text-emerald-400 font-medium">Structurée</span>
+                </div>
+              </div>
+
+              <!-- Étape 3: Prototype (ACTUEL) -->
+              <div class="flex md:flex-col items-center gap-3 text-left md:text-center">
+                <div class="w-12 h-12 rounded-full bg-blue-600 border-4 border-sky-300 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-lg shadow-blue-500/50 animate-pulse">
+                  <i data-lucide="code" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-extrabold text-sky-300 uppercase tracking-wider">Prototype</h4>
+                  <span class="text-[11px] font-bold text-white bg-blue-600 px-2 py-0.5 rounded-full inline-block mt-0.5">
+                    Étape actuelle
+                  </span>
+                </div>
+              </div>
+
+              <!-- Étape 4: Validation -->
+              <div class="flex md:flex-col items-center gap-3 text-left md:text-center opacity-60">
+                <div class="w-10 h-10 rounded-full bg-slate-800 border-2 border-slate-700 text-slate-400 flex items-center justify-center font-bold text-xs shrink-0">
+                  4
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Validation</h4>
+                  <span class="text-[11px] text-slate-500 font-medium">À venir</span>
+                </div>
+              </div>
+
+              <!-- Étape 5: Produit -->
+              <div class="flex md:flex-col items-center gap-3 text-left md:text-center opacity-40">
+                <div class="w-10 h-10 rounded-full bg-slate-800 border-2 border-slate-700 text-slate-400 flex items-center justify-center font-bold text-xs shrink-0">
+                  5
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Produit</h4>
+                  <span class="text-[11px] text-slate-500 font-medium">Objectif</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10. PORTEUR DU PROJET -->
+  <section id="fondateur" class="py-20 lg:py-28 bg-deepblue/60 relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase tracking-wider">
+          <i data-lucide="user" class="w-3.5 h-3.5"></i>
+          Leadership &amp; Engagement
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Le Porteur du Projet
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Une démarche née de la passion pour l'ingénierie motorisée et la volonté d'innover pour l'Afrique.
+        </p>
+      </div>
+
+      <!-- Founder Card -->
+      <div class="max-w-4xl mx-auto glow-card rounded-3xl p-6 sm:p-10 border border-blue-800/40">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          
+          <!-- Founder Photo (REAL PHOTO PROVIDED) -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="relative group">
+              <!-- Glow ring -->
+              <div class="absolute -inset-1 bg-gradient-to-tr from-sky-500 to-blue-600 rounded-3xl blur opacity-30 group-hover:opacity-70 transition duration-500"></div>
+              
+              <div class="relative w-60 h-72 sm:w-64 sm:h-80 rounded-2xl overflow-hidden border-2 border-sky-500/40 shadow-2xl bg-slate-900">
+                <img src="assets/david-houndjo.png" alt="David Matthieu HOUNDJO - Porteur du projet SIDAMA-IA" class="w-full h-full object-cover object-top">
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 text-center">
+                  <span class="text-xs font-mono font-bold text-sky-300">David Matthieu HOUNDJO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Founder Bio Details -->
+          <div class="md:col-span-7 space-y-5 text-left">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-sky-300 border border-blue-500/20 mb-2">
+                <span>Porteur du projet SIDAMA-IA</span>
+                <span>•</span>
+                <span>Bénin 🇧🇯</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">David Matthieu HOUNDJO</h3>
+              <p class="text-sky-400 font-semibold text-base mt-1">Étudiant en Licence 3 – Équipement Motorisé</p>
+            </div>
+
+            <!-- Court texte exact demandé -->
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Porteur de SIDAMA-IA, David Matthieu HOUNDJO est étudiant en 3ème année d'Équipement Motorisé à l'ENSGEP-UNSTIM (Abomey) et doublement certifié par le programme FORCE-N / Mastercard Foundation (IA &amp; Entrepreneuriat Numérique). Il conçoit SIDAMA-IA pour allier réalité mécanique d'atelier et aide à la décision numérique au Bénin.
+            </p>
+
+            <!-- Key attributes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-800">
+                <span class="text-[11px] text-slate-400 uppercase font-mono block">Formation Académique</span>
+                <span class="text-xs font-bold text-slate-200">L3 Équipement Motorisé — ENSGEP-UNSTIM</span>
+              </div>
+              <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-800">
+                <span class="text-[11px] text-slate-400 uppercase font-mono block">Certifications IA &amp; Tech</span>
+                <span class="text-xs font-bold text-emerald-300">Certifié FORCE-N (IA &amp; Entrepreneuriat)</span>
+              </div>
+            </div>
+
+            <!-- Contact Founder CTA -->
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="https://wa.me/2290197083964?text=Bonjour%20David%2C%20je%20vous%20contacte%20concernant%20votre%20projet%20SIDAMA-IA" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Échanger sur WhatsApp</span>
+              </a>
+              <a href="mailto:sidamaia23@gmail.com?subject=Contact%20SIDAMA-IA" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span>Envoyer un email</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 11. APPEL AUX PARTENAIRES -->
+  <section id="partenaires" class="py-20 lg:py-28 bg-midnight relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="relative rounded-3xl bg-gradient-to-br from-blue-950 via-slate-900 to-slate-950 border border-sky-500/30 p-8 sm:p-14 text-center overflow-hidden shadow-2xl">
+        
+        <!-- Background light blob -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+          
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/30">
+            <i data-lucide="handshake" class="w-4 h-4 text-sky-400"></i>
+            Co-construction &amp; Synergies
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            Construisons SIDAMA-IA avec le terrain.
+          </h2>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Nous recherchons des garages, entreprises de transport, experts techniques, partenaires technologiques et acteurs de l'écosystème souhaitant contribuer à la validation et au développement de la solution.
+          </p>
+
+          <!-- Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <button class="open-partner-modal w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-white bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 shadow-xl shadow-blue-600/30 transition-all flex items-center justify-center gap-2">
+              <i data-lucide="check-circle" class="w-5 h-5"></i>
+              <span>Devenir partenaire</span>
+            </button>
+            <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 transition-all flex items-center justify-center gap-2">
+              <i data-lucide="mail" class="w-5 h-5 text-sky-400"></i>
+              <span>Nous contacter</span>
+            </a>
+          </div>
+
+          <!-- Partner categories pills -->
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-6 text-xs text-slate-400 font-mono">
+            <span class="px-3 py-1 rounded-md bg-slate-900/80 border border-slate-800">Garages &amp; Ateliers pilotes</span>
+            <span class="px-3 py-1 rounded-md bg-slate-900/80 border border-slate-800">Flottes de Transport</span>
+            <span class="px-3 py-1 rounded-md bg-slate-900/80 border border-slate-800">Mentors &amp; Experts Auto</span>
+            <span class="px-3 py-1 rounded-md bg-slate-900/80 border border-slate-800">Incubateurs &amp; Investisseurs</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 12. CONTACT SECTION -->
+  <section id="contact" class="py-20 lg:py-28 bg-deepblue/50 relative border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase tracking-wider">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          Entrer en Contact
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Échangeons autour de SIDAMA-IA
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Vous êtes un jury, un professionnel de la maintenance, un investisseur ou un futur partenaire ? Parlons de vive voix.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 max-w-6xl mx-auto items-start">
+        
+        <!-- Left: Official Contact Card -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <div class="glow-card rounded-2xl p-7 space-y-6">
+            <div>
+              <span class="text-[11px] font-mono text-sky-400 uppercase font-bold tracking-wider">Coordonnées Officielles</span>
+              <h3 class="text-2xl font-bold text-white mt-1">SIDAMA-IA</h3>
+              <p class="text-xs text-slate-400 mt-1">Plateforme technologique béninoise de maintenance intelligente</p>
+            </div>
+
+            <!-- Founder mention -->
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-sky-500/40">
+                <img src="assets/david-houndjo.png" alt="David Houndjo" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-mono text-slate-400 block">Fondateur</span>
+                <strong class="text-sm text-white">David Matthieu HOUNDJO</strong>
+              </div>
+            </div>
+
+            <!-- Detail 1: Location -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-sky-400 shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-mono text-slate-400 block">Localisation</span>
+                <span class="text-sm font-semibold text-white">Bénin 🇧🇯</span>
+              </div>
+            </div>
+
+            <!-- Detail 2: Email -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-sky-400 shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-1">
+                <span class="text-xs font-mono text-slate-400 block">Adresse E-mail</span>
+                <a href="mailto:sidamaia23@gmail.com" class="text-sm font-semibold text-sky-400 hover:underline break-all block">
+                  sidamaia23@gmail.com
+                </a>
+                <a href="mailto:sidama.ia@gmail.com" class="text-xs text-slate-400 hover:text-sky-300 hover:underline break-all block mt-0.5">
+                  sidama.ia@gmail.com
+                </a>
+              </div>
+              <button onclick="copyToClipboard('sidamaia23@gmail.com', 'E-mail')" class="p-2 text-slate-400 hover:text-white" title="Copier l'email">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Detail 3: Phone & WhatsApp -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-emerald-600/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-1">
+                <span class="text-xs font-mono text-slate-400 block">Téléphone / WhatsApp</span>
+                <a href="https://wa.me/2290197083964" target="_blank" class="text-sm font-semibold text-emerald-400 hover:underline block">
+                  +229 01 97 08 39 64
+                </a>
+                <a href="tel:+2290148079745" class="text-xs text-slate-400 hover:text-emerald-300 hover:underline block mt-0.5">
+                  +229 01 48 07 97 45 (Ligne directe)
+                </a>
+              </div>
+              <button onclick="copyToClipboard('+2290197083964', 'Téléphone')" class="p-2 text-slate-400 hover:text-white" title="Copier le numéro">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Quick WhatsApp Action -->
+            <div class="pt-2">
+              <a href="https://wa.me/2290197083964?text=Bonjour%20David%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20projet%20SIDAMA-IA." target="_blank" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-all">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Discuter directement sur WhatsApp</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right: Functional Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="glow-card rounded-2xl p-7 sm:p-9 space-y-6">
+            <div>
+              <h3 class="text-xl font-bold text-white">Envoyez-nous un message</h3>
+              <p class="text-xs text-slate-400 mt-1">Remplissez ce formulaire pour initier un échange par WhatsApp ou par e-mail direct.</p>
+            </div>
+
+            <form id="contactForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cName" class="block text-xs font-mono text-slate-300 mb-1">Votre Nom &amp; Prénom *</label>
+                  <input type="text" id="cName" required placeholder="Ex: Jean Dupont" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors">
+                </div>
+                <div>
+                  <label for="cOrg" class="block text-xs font-mono text-slate-300 mb-1">Organisation / Garage</label>
+                  <input type="text" id="cOrg" placeholder="Ex: Garage Moderne Cotonou" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cEmail" class="block text-xs font-mono text-slate-300 mb-1">Votre Adresse E-mail *</label>
+                  <input type="email" id="cEmail" required placeholder="nom@domaine.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors">
+                </div>
+                <div>
+                  <label for="cPhone" class="block text-xs font-mono text-slate-300 mb-1">Téléphone / WhatsApp</label>
+                  <input type="tel" id="cPhone" placeholder="+229 01..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors">
+                </div>
+              </div>
+
+              <div>
+                <label for="cSubject" class="block text-xs font-mono text-slate-300 mb-1">Objet de votre message *</label>
+                <select id="cSubject" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors">
+                  <option value="Partenariat / Garage pilote">Devenir Garage / Atelier pilote</option>
+                  <option value="Flotte de transport">Gestion d'une flotte de transport</option>
+                  <option value="Jury de concours / Incubation">Jury de concours / Programme d'incubation</option>
+                  <option value="Mentor / Partenaire technologique">Mentor / Partenaire technologique</option>
+                  <option value="Autre demande">Autre prise de contact</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="cMessage" class="block text-xs font-mono text-slate-300 mb-1">Votre Message *</label>
+                <textarea id="cMessage" rows="4" required placeholder="Présentez brièvement vos besoins ou votre proposition d'échange..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors"></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Envoyer la demande</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-800 text-slate-400 text-xs py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800/80">
+        
+        <!-- Col 1: Brand & Slogan -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
+              <i data-lucide="cpu" class="w-4 h-4"></i>
+            </div>
+            <span class="text-lg font-bold text-white tracking-tight">SIDAMA<span class="text-sky-400">-IA</span></span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">Bénin 🇧🇯</span>
+          </div>
+          <p class="text-slate-300 italic text-sm">
+            « L'intelligence artificielle au service de la maintenance intelligente. »
+          </p>
+          <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+            Plateforme béninoise de maintenance intelligente des véhicules et équipements motorisés, utilisant l'IA pour optimiser le diagnostic, la maintenance préventive et la gestion des flottes.
+          </p>
+        </div>
+
+        <!-- Col 2: Navigation rapide -->
+        <div class="md:col-span-3 space-y-2">
+          <span class="text-[11px] font-mono uppercase font-bold text-white tracking-wider block mb-3">Navigation</span>
+          <ul class="space-y-1.5">
+            <li><a href="#probleme" class="hover:text-sky-400 transition-colors">Le Problème</a></li>
+            <li><a href="#solution" class="hover:text-sky-400 transition-colors">Notre Solution</a></li>
+            <li><a href="#fonctionnement" class="hover:text-sky-400 transition-colors">Comment ça marche</a></li>
+            <li><a href="#technologie" class="hover:text-sky-400 transition-colors">Technologies &amp; Architecture</a></li>
+            <li><a href="#pour-qui" class="hover:text-sky-400 transition-colors">Marchés Cibles</a></li>
+            <li><a href="#vision" class="hover:text-sky-400 transition-colors">Vision &amp; Roadmap</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Fondateur & Contact -->
+        <div class="md:col-span-4 space-y-2">
+          <span class="text-[11px] font-mono uppercase font-bold text-white tracking-wider block mb-3">Contact &amp; Équipe</span>
+          <p class="text-slate-300">
+            <strong>Porteur du projet :</strong> David Matthieu HOUNDJO<br>
+            <span class="text-slate-400">Étudiant en Licence 3 – Équipement Motorisé</span>
+          </p>
+          <div class="space-y-1.5 pt-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-400"></i>
+              <a href="mailto:sidamaia23@gmail.com" class="text-slate-300 hover:text-sky-400">sidamaia23@gmail.com</a>
+              <span class="text-slate-600">•</span>
+              <a href="mailto:sidama.ia@gmail.com" class="text-slate-400 hover:text-sky-400">sidama.ia@gmail.com</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <a href="https://wa.me/2290197083964" class="text-slate-300 hover:text-emerald-400">+229 01 97 08 39 64</a>
+              <span class="text-slate-600">•</span>
+              <a href="tel:+2290148079745" class="text-slate-400 hover:text-emerald-400">+229 01 48 07 97 45</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-400"></i>
+              <span>Bénin 🇧🇯 (Cotonou)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <p class="text-slate-400 text-xs">
+          © 2026 SIDAMA-IA — Bénin. Tous droits réservés.
+        </p>
+        <p class="text-slate-400 text-[11px]">
+          Projet DeepTech en cours de développement • Assistance au diagnostic &amp; maintenance préventive
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- MODAL PARTENAIRE INTERACTIF -->
+  <div id="partnerModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glow-card rounded-2xl p-6 sm:p-8 max-w-lg w-full bg-slate-900 border border-sky-500/40 shadow-2xl relative">
+      
+      <!-- Close button -->
+      <button id="closePartnerModal" class="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-4">
+        <div>
+          <span class="text-[10px] font-mono text-sky-400 uppercase font-bold tracking-wider">Programme Partenaires</span>
+          <h3 class="text-xl font-bold text-white mt-1">Rejoindre la dynamique SIDAMA-IA</h3>
+          <p class="text-xs text-slate-400 mt-1">Participez à la phase de validation terrain ou soutenez le projet en tant qu'expert ou investisseur.</p>
+        </div>
+
+        <form id="partnerForm" class="space-y-3.5 pt-2">
+          <div>
+            <label for="partnerName" class="block text-xs font-mono text-slate-300 mb-1">Votre Nom &amp; Structure *</label>
+            <input type="text" id="partnerName" required placeholder="Ex: M. Paul A. / Garage Excellence" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400">
+          </div>
+
+          <div>
+            <label for="partnerType" class="block text-xs font-mono text-slate-300 mb-1">Votre Profil *</label>
+            <select id="partnerType" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400">
+              <option value="Garage / Atelier pilote">Garage / Atelier mécanique (Terrain)</option>
+              <option value="Entreprise de transport">Entreprise de transport / Flotte</option>
+              <option value="Expert automobile / Enseignant">Expert technique / Enseignant en mécanique</option>
+              <option value="Incubateur / Jury / Mentor">Incubateur / Mentor / Jury de concours</option>
+              <option value="Investisseur / Business Angel">Investisseur / Partenaire financier</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="partnerEmail" class="block text-xs font-mono text-slate-300 mb-1">Email *</label>
+              <input type="email" id="partnerEmail" required placeholder="contact@domaine.com" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400">
+            </div>
+            <div>
+              <label for="partnerPhone" class="block text-xs font-mono text-slate-300 mb-1">Téléphone / WhatsApp *</label>
+              <input type="tel" id="partnerPhone" required placeholder="+229..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400">
+            </div>
+          </div>
+
+          <div>
+            <label for="partnerNote" class="block text-xs font-mono text-slate-300 mb-1">Comment souhaitez-vous collaborer ?</label>
+            <textarea id="partnerNote" rows="3" placeholder="Ex: Nous disposons d'un atelier et souhaitons tester le prototype sur nos diagnostics..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full py-3 px-4 rounded-xl font-bold text-white bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-xs shadow-lg transition-all flex items-center justify-center gap-2">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>Envoyer sur WhatsApp (David Matthieu HOUNDJO)</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Custom script initialization -->
+  <script src="script.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
